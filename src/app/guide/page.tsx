@@ -2,6 +2,7 @@
 import Link from 'next/link';
 import type { Metadata } from 'next';
 import { withSeo } from '@/lib/seo/with-seo';
+import { deepGuides } from '@/data/deep-guides';
 
 export const metadata: Metadata = withSeo('/guide', {
   title: '오픽이 처음이라면? 입문 가이드',
@@ -49,6 +50,23 @@ export default function GuideIndex() {
             <p className="text-[11px] font-medium tracking-widest text-primary">{d.step}</p>
             <h2 className="mt-1 text-[20px]">{d.title}</h2>
             <p className="mt-1 text-[14px] text-muted-foreground">{d.desc}</p>
+          </Link>
+        ))}
+      </div>
+
+      <h2 className="mt-16 text-[24px] tracking-tight">심화 가이드</h2>
+      <p className="mt-2 text-[14px] text-muted-foreground">
+        구조를 이해했다면, 목표 등급과 시험 구간별로 필요한 전략을 골라 읽어 보세요.
+      </p>
+      <div className="mt-6 grid grid-cols-1 gap-3 sm:grid-cols-2">
+        {deepGuides.map((g) => (
+          <Link
+            key={g.href}
+            href={g.href}
+            className="rounded-xl border border-border bg-card p-5 transition-colors hover:border-primary/40"
+          >
+            <h3 className="text-[17px]">{g.title}</h3>
+            <p className="mt-1 text-[13px] text-muted-foreground">{g.desc}</p>
           </Link>
         ))}
       </div>

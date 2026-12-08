@@ -13,6 +13,28 @@ import {
   Lightbulb,
   ClipboardList,
 } from 'lucide-react';
+import { deepGuides } from '@/data/deep-guides';
+
+const prepSteps = [
+  {
+    href: '/guide',
+    title: '시험 구조부터 이해하기',
+    desc: '서베이, 난이도 설정, 콤보 질문, 롤플레이가 어떤 순서로 나오는지 알면 무엇을 준비해야 할지 보여요. 입문 가이드 3편을 순서대로 읽으면 10분이면 충분해요.',
+    cta: '입문 가이드 읽기',
+  },
+  {
+    href: '/survey',
+    title: '서베이로 시험 범위 정하기',
+    desc: '목표 등급과 성향을 고르면 출제 범위를 줄이는 서베이 조합과 먼저 준비할 주제를 추천해요. 그 조합으로 연습할 GPT 프롬프트도 함께 받을 수 있어요.',
+    cta: '서베이 추천 받기',
+  },
+  {
+    href: '/mp-worksheet',
+    title: '주제별로 내 답변 구조 잡기',
+    desc: '고른 주제마다 결론 → 이유·에피소드 → 감정 순서로 내 이야기를 정리해요. 정리한 뼈대에 질문·표현 라이브러리의 표현을 채우면 내 답변이 완성돼요.',
+    cta: 'MP 워크시트 쓰기',
+  },
+];
 
 export const metadata: Metadata = withSeo('/', {
   title: 'OPIC Bank(오픽뱅크) — 오픽 표현·질문 검색',
@@ -116,6 +138,47 @@ export default function Home() {
                 <m.icon className="size-5 text-primary" />
                 <p className="mt-3 text-[15px]">{m.title}</p>
                 <p className="mt-1 text-[12px] text-muted-foreground">{m.desc}</p>
+              </Link>
+            ))}
+          </div>
+        </div>
+
+        <div className="mx-auto mt-20 max-w-3xl text-left">
+          <h2 className="text-[24px] tracking-tight">오픽 뱅크로 준비하는 순서</h2>
+          <p className="mt-2 text-[15px] text-secondary-foreground">
+            오픽은 서베이로 시험 범위를 직접 고르고, 고른 주제를 내 경험으로 말하는 시험이에요.
+            그래서 표현을 많이 외우기 전에 범위를 정하고 답변 구조를 잡는 것이 먼저예요.
+          </p>
+          <ol className="mt-8 flex flex-col gap-6">
+            {prepSteps.map((s, i) => (
+              <li key={s.href} className="flex gap-4">
+                <span className="flex size-7 shrink-0 items-center justify-center rounded-full bg-primary text-[13px] font-medium text-primary-foreground">
+                  {i + 1}
+                </span>
+                <div>
+                  <p className="text-[16px] font-medium">{s.title}</p>
+                  <p className="mt-1 text-[14px] leading-relaxed text-muted-foreground">{s.desc}</p>
+                  <Link
+                    href={s.href}
+                    className="mt-1.5 inline-block text-[14px] text-primary hover:underline"
+                  >
+                    {s.cta} →
+                  </Link>
+                </div>
+              </li>
+            ))}
+          </ol>
+
+          <h2 className="mt-16 text-[24px] tracking-tight">심화 가이드</h2>
+          <div className="mt-6 grid grid-cols-1 gap-3 sm:grid-cols-2">
+            {deepGuides.map((g) => (
+              <Link
+                key={g.href}
+                href={g.href}
+                className="rounded-xl border border-border bg-card p-4 transition-colors hover:border-primary/50"
+              >
+                <p className="text-[15px]">{g.title}</p>
+                <p className="mt-1 text-[12px] text-muted-foreground">{g.desc}</p>
               </Link>
             ))}
           </div>

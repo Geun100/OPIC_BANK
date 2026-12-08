@@ -5,7 +5,7 @@ import { suddenTopicInfo } from '@/data/sudden-qa';
 import { roleplayTypeInfo } from '@/data/roleplay-qa';
 
 // 콘텐츠가 실제로 바뀐 마지막 날짜 — 요청 시각이 아니라 이 값을 lastmod·pubDate로 쓴다. 콘텐츠를 고칠 때만 갱신할 것.
-const CONTENT_UPDATED = new Date('2026-11-05T00:00:00Z');
+const CONTENT_UPDATED = new Date('2026-11-20T00:00:00Z');
 
 // 정적 페이지 URL들 — OPIC Bank 라우트
 const staticPages = [
@@ -14,6 +14,12 @@ const staticPages = [
   { url: '/guide/what-is-opic', priority: 0.9, changeFrequency: 'monthly' as const },
   { url: '/guide/exam-process', priority: 0.9, changeFrequency: 'monthly' as const },
   { url: '/guide/grades', priority: 0.9, changeFrequency: 'monthly' as const },
+  { url: '/guide/im-to-ih', priority: 0.8, changeFrequency: 'monthly' as const },
+  { url: '/guide/survey-combos', priority: 0.8, changeFrequency: 'monthly' as const },
+  { url: '/guide/self-assessment', priority: 0.8, changeFrequency: 'monthly' as const },
+  { url: '/guide/roleplay', priority: 0.8, changeFrequency: 'monthly' as const },
+  { url: '/guide/sudden-topics', priority: 0.8, changeFrequency: 'monthly' as const },
+  { url: '/guide/test-day', priority: 0.8, changeFrequency: 'monthly' as const },
   { url: '/survey', priority: 1.0, changeFrequency: 'monthly' as const },
   { url: '/questions', priority: 0.8, changeFrequency: 'weekly' as const },
   { url: '/questions/combo', priority: 0.8, changeFrequency: 'weekly' as const },
